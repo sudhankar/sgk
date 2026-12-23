@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SGK favicon">
+  <defs><linearGradient id="a" x1="5" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#9AF0FF"/><stop offset=".52" stop-color="#4B9DFF"/><stop offset="1" stop-color="#B18CFF"/></linearGradient></defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="#0B1428" stroke="url(#a)" stroke-width="2"/>
+  <rect x="7" y="7" width="50" height="50" rx="13" fill="#132442" stroke="#8BCBFF" stroke-opacity=".18"/>
+  <text x="32" y="39" fill="url(#a)" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="800" letter-spacing="-.8" text-anchor="middle">SGK</text>
+  <path d="M17 46h30" stroke="url(#a)" stroke-width="1.4" stroke-linecap="round"/>
+</svg>
