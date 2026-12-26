@@ -81,7 +81,7 @@ h1, h2, h3, p { margin-top: 0; }
 .hero-proofline i { width: 3px; height: 3px; border-radius: 50%; background: #607da8; }
 .proof-dot, .caption-pulse, .security-dot { width: 7px; height: 7px; border-radius: 50%; background: #6de6c1; box-shadow: 0 0 12px rgba(109, 230, 193, .8); }
 .hero-visual { position: relative; min-width: 0; padding: 24px 8px 27px 0; }
-.visual-frame { position: relative; z-index: 1; padding: 9px; overflow: hidden; border: 1px solid rgba(139, 190, 255, .23); border-radius: 28px; background: linear-gradient(145deg, rgba(115, 167, 255, .2), rgba(16, 28, 54, .28) 40%, rgba(151, 120, 255, .12)); box-shadow: 0 30px 85px rgba(0, 0, 0, .44), 0 0 55px rgba(36, 112, 255, .13), inset 0 1px rgba(255,255,255,.13); transform: perspective(1200px) rotateY(-5deg) rotateX(2deg); }
+.visual-frame { position: relative; z-index: 1; padding: 9px; overflow: hidden; border: 1px solid rgba(139, 190, 255, .23); border-radius: 28px; background: linear-gradient(145deg, rgba(115, 167, 255, .2), rgba(16, 28, 54, .28) 40%, rgba(151, 120, 255, .12)); box-shadow: 0 30px 85px rgba(0, 0, 0, .44), 0 0 55px rgba(36, 112, 255, .13), inset 0 1px rgba(255,255,255,.13); transform: perspective(1200px) rotateY(calc(-5deg + var(--tilt-y, 0deg))) rotateX(calc(2deg + var(--tilt-x, 0deg))); }
 .visual-frame::after { position: absolute; inset: 9px; border-radius: 20px; content: ''; pointer-events: none; background: linear-gradient(115deg, rgba(12, 20, 39, .09), transparent 55%, rgba(66, 128, 255, .09)); }
 .visual-frame img { width: 100%; aspect-ratio: 1.56; object-fit: cover; border-radius: 20px; }
 .visual-caption { position: absolute; bottom: 24px; left: 25px; z-index: 2; display: flex; align-items: center; gap: 9px; padding: 9px 12px; border: 1px solid rgba(181, 210, 255, .15); border-radius: 100px; color: #e8f2ff; background: rgba(6, 14, 29, .72); backdrop-filter: blur(14px); font: 600 9px/1 var(--font-display); letter-spacing: .17em; }
@@ -164,7 +164,7 @@ h1, h2, h3, p { margin-top: 0; }
 .cctv-feature strong { color: #dce8fb; font-size: 10px; font-weight: 600; }
 .cctv-cta { min-height: 48px; }
 .cctv-visual { position: relative; padding: 20px 0 33px 20px; }
-.cctv-image-wrap { position: relative; z-index: 1; overflow: hidden; border: 1px solid rgba(131, 171, 247, .25); border-radius: 25px; background: #111d39; box-shadow: 0 28px 75px rgba(0,0,0,.4), 0 0 40px rgba(75, 127, 255, .1); transform: perspective(1100px) rotateY(-4deg); }
+.cctv-image-wrap { position: relative; z-index: 1; overflow: hidden; border: 1px solid rgba(131, 171, 247, .25); border-radius: 25px; background: #111d39; box-shadow: 0 28px 75px rgba(0,0,0,.4), 0 0 40px rgba(75, 127, 255, .1); transform: perspective(1100px) rotateY(calc(-4deg + var(--tilt-y, 0deg))) rotateX(var(--tilt-x, 0deg)); }
 .cctv-image-wrap::after { position: absolute; inset: 0; content: ''; background: linear-gradient(180deg, transparent 45%, rgba(5, 10, 23, .35)); }
 .cctv-image-wrap img { width: 100%; aspect-ratio: 1.15; object-fit: cover; }
 .security-tag { position: absolute; right: -10px; bottom: 9px; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 15px 18px; border: 1px solid rgba(158, 185, 243, .22); border-radius: 15px; background: rgba(13, 24, 47, .94); box-shadow: 0 15px 40px rgba(0,0,0,.32); backdrop-filter: blur(16px); }
@@ -636,3 +636,138 @@ h1, h2, h3, p { margin-top: 0; }
   .map-pulse::after { animation: none; }
 }
 
+
+
+/* SGK signature polish: scroll progress, interactive glow and cinematic image sweeps. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 130;
+  height: 3px;
+  background: rgba(139, 181, 255, .08);
+  pointer-events: none;
+}
+.scroll-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #59d9ff 0%, #5a9cff 52%, #a58aff 100%);
+  box-shadow: 0 0 11px rgba(91, 175, 255, .55);
+}
+
+/* A soft scanner reflection makes the product imagery feel like a premium display. */
+.visual-frame { transition: transform .45s cubic-bezier(.2,.75,.25,1), box-shadow .35s ease; transform-style: preserve-3d; }
+.visual-frame.is-tilting, .cctv-image-wrap.is-tilting { will-change: transform; }
+.visual-frame::before,
+.cctv-image-wrap::before {
+  position: absolute;
+  top: -18%;
+  left: -28%;
+  z-index: 1;
+  width: 25%;
+  height: 136%;
+  content: '';
+  transform: translate3d(0, 0, 0) skewX(-19deg);
+  background: linear-gradient(90deg, transparent, rgba(150, 221, 255, .18), rgba(185, 166, 255, .1), transparent);
+  filter: blur(2px);
+  pointer-events: none;
+  animation: imageLightSweep 9.5s ease-in-out infinite;
+}
+.visual-frame::after { z-index: 2; }
+.visual-caption { z-index: 3; }
+.cctv-image-wrap { transition: transform .45s cubic-bezier(.2,.75,.25,1), box-shadow .35s ease; transform-style: preserve-3d; }
+.cctv-image-wrap::after { z-index: 2; pointer-events: none; }
+@keyframes imageLightSweep {
+  0%, 12% { transform: translate3d(0, 0, 0) skewX(-19deg); opacity: 0; }
+  20% { opacity: .85; }
+  42% { transform: translate3d(620%, 0, 0) skewX(-19deg); opacity: .45; }
+  43%, 100% { transform: translate3d(620%, 0, 0) skewX(-19deg); opacity: 0; }
+}
+
+/* Cursor-following card glow: no canvas, filters or per-frame animation loop. */
+.service-card::before {
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  filter: none;
+  background: radial-gradient(240px circle at var(--spot-x, 88%) var(--spot-y, 8%), rgba(86, 173, 255, .16), transparent 72%);
+  opacity: 0;
+  transition: opacity .28s ease;
+}
+.service-card:hover::before { opacity: 1; }
+.service-number { position: relative; z-index: 1; }
+.why-item { position: relative; overflow: hidden; isolation: isolate; }
+.why-item > * { position: relative; z-index: 1; }
+.why-item::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(230px circle at var(--spot-x, 88%) var(--spot-y, 10%), rgba(100, 173, 255, .14), transparent 72%);
+  transition: opacity .28s ease;
+}
+.why-item:hover::after { opacity: 1; }
+
+/* Responsive floating return-to-top control, shown only after the first screen. */
+.back-to-top-float {
+  position: fixed;
+  right: 31px;
+  bottom: 100px;
+  z-index: 89;
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border: 1px solid rgba(143, 193, 255, .32);
+  border-radius: 50%;
+  color: #eaf7ff;
+  background: linear-gradient(145deg, rgba(20, 42, 76, .96), rgba(13, 23, 46, .96));
+  box-shadow: 0 9px 25px rgba(0, 0, 0, .32), 0 0 20px rgba(76, 157, 255, .12);
+  opacity: 0;
+  transform: translateY(9px) scale(.94);
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.back-to-top-float.is-visible { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.back-to-top-float:hover { border-color: rgba(127, 218, 255, .72); box-shadow: 0 12px 32px rgba(0,0,0,.36), 0 0 25px rgba(76,157,255,.25); }
+.back-to-top-float svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+.back-to-top-float:hover svg { transform: translateY(-2px); }
+
+/* Extra tactile response while keeping motion small and purposeful. */
+.button { isolation: isolate; }
+.button::before {
+  position: absolute;
+  top: -70%;
+  left: -65%;
+  z-index: -1;
+  width: 34%;
+  height: 240%;
+  content: '';
+  transform: rotate(24deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+  transition: left .6s ease;
+  pointer-events: none;
+}
+.button:hover::before { left: 135%; }
+.service-icon { transition: transform .3s cubic-bezier(.2,.75,.25,1), box-shadow .3s ease, border-color .3s ease; }
+.service-card:hover .service-icon { border-color: rgba(123, 213, 255, .48); }
+
+@media (max-width: 600px) {
+  .back-to-top-float { right: 23px; bottom: 83px; width: 39px; height: 39px; }
+  .scroll-progress { height: 2px; }
+}
+@media (hover: none), (pointer: coarse) {
+  .service-card::before, .why-item::after { display: none; }
+  .visual-frame::before, .cctv-image-wrap::before { animation-duration: 13s; opacity: .55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visual-frame::before, .cctv-image-wrap::before { animation: none !important; display: none; }
+  .back-to-top-float, .button::before { transition: none !important; }
+  .back-to-top-float { transform: none; }
+}

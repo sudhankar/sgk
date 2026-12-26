@@ -4,6 +4,7 @@
 const WHATSAPP_NUMBER = '919336761769';
 
 const documentRoot = document.documentElement;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 documentRoot.classList.add('js-ready');
 
 const menuToggle = document.querySelector('.menu-toggle');
@@ -69,16 +70,61 @@ document.querySelectorAll('[data-whatsapp]').forEach((link) => {
   });
 });
 
-// Subtle sticky-header treatment.
-function updateHeader() {
-  siteHeader?.classList.toggle('is-scrolled', window.scrollY > 12);
+// Sticky header, reading progress and floating top control share one light scroll handler.
+const scrollProgressBar = document.querySelector('#scroll-progress-bar');
+const floatingTopButton = document.querySelector('[data-back-to-top-float]');
+let scrollFramePending = false;
+function updateScrollUI() {
+  if (scrollFramePending) return;
+  scrollFramePending = true;
+  window.requestAnimationFrame(() => {
+    const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / scrollable));
+    if (scrollProgressBar) scrollProgressBar.style.transform = `scaleX(${progress})`;
+    siteHeader?.classList.toggle('is-scrolled', window.scrollY > 12);
+    floatingTopButton?.classList.toggle('is-visible', window.scrollY > 520);
+    scrollFramePending = false;
+  });
 }
-updateHeader();
-window.addEventListener('scroll', updateHeader, { passive: true });
+updateScrollUI();
+window.addEventListener('scroll', updateScrollUI, { passive: true });
+window.addEventListener('resize', updateScrollUI, { passive: true });
+
+// Desktop-only, tiny pointer tilt on the two showcase images; touch devices stay motion-light.
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (finePointer && !reduceMotion) {
+  document.querySelectorAll('.visual-frame, .cctv-image-wrap').forEach((frame) => {
+    frame.addEventListener('pointermove', (event) => {
+      const rect = frame.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      frame.style.setProperty('--tilt-x', `${(-y * 2.2).toFixed(2)}deg`);
+      frame.style.setProperty('--tilt-y', `${(x * 3.2).toFixed(2)}deg`);
+      frame.classList.add('is-tilting');
+    });
+    frame.addEventListener('pointerleave', () => {
+      frame.style.removeProperty('--tilt-x');
+      frame.style.removeProperty('--tilt-y');
+      frame.classList.remove('is-tilting');
+    });
+  });
+
+  // One event listener per card, active only while a pointer is actually over it.
+  document.querySelectorAll('[data-spotlight]').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--spot-x', `${((event.clientX - rect.left) / rect.width * 100).toFixed(1)}%`);
+      card.style.setProperty('--spot-y', `${((event.clientY - rect.top) / rect.height * 100).toFixed(1)}%`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.removeProperty('--spot-x');
+      card.style.removeProperty('--spot-y');
+    });
+  });
+}
 
 // Sequential word-by-word introduction. Later paragraphs stay hidden until their turn.
 const typingLines = [...document.querySelectorAll('[data-typewriter]')];
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (typingLines.length) {
   const originalLines = typingLines.map((line) => line.textContent.trim());
   const wait = (duration) => new Promise((resolve) => window.setTimeout(resolve, duration));
@@ -210,15 +256,15 @@ if (enquiryForm) {
 }
 
 // Footer navigation: explicitly scroll to the document top, including on mobile browsers.
-const backToTopLink = document.querySelector('[data-back-to-top]');
-if (backToTopLink) {
-  backToTopLink.addEventListener('click', (event) => {
+const backToTopLinks = document.querySelectorAll('[data-back-to-top], [data-back-to-top-float]');
+backToTopLinks.forEach((link) => {
+  link.addEventListener('click', (event) => {
     event.preventDefault();
     closeMenu();
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     if (window.location.hash !== '#top') window.history.replaceState(null, '', '#top');
   });
-}
+});
 
 // Keep the developer credit visually clickable but silent until its website URL is added.
 // Replace href="#" on [data-developer-credit] with the real URL when it is available.

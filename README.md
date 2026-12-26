@@ -30,7 +30,7 @@ SAD-GURU-KRIPA-COMPUTERS/
 1. **WhatsApp number:** The supplied business WhatsApp number `+91 93367 61769` is already configured in `js/script.js` as `919336761769`.
 2. **Shop address:** The current public-facing landmark is `NEAR COLLECTORATE, JAUNPUR`. The complete shop address can be added later when available.
 3. **Google Maps:** The contact section includes a lazy-loaded Google Maps embed pointing to Collectorate / District Magistrate Office, Jaunpur as the nearby landmark. It is not represented as the exact shop-door pin; refine it when the complete address is available.
-4. **Social preview domain:** In `index.html`, replace `https://YOUR-DOMAIN-HERE/assets/images/og-image.png` in both `og:image` and `twitter:image` with the final absolute URL of `og-image.png`. Social platforms generally require an absolute, publicly accessible image URL.
+4. **Social preview domain:** Open Graph and Twitter metadata are already configured for `https://sgkcomputers.pages.dev/`, including the absolute public URL of `assets/images/og-image.png`. If the site moves to a new domain, update all canonical and social metadata together.
 5. **SEO domain (optional):** Add a canonical URL and a sitemap only after the final domain is known.
 
 All WhatsApp buttons use the configured business number and open a message specific to the selected service. The enquiry form validates the entered details and opens WhatsApp with the customer's name, phone, selected service and optional message pre-filled. The customer must tap **Send** inside WhatsApp; the static website cannot send a message silently or store form data on a server. The home introduction uses a lightweight word-by-word effect and automatically respects `prefers-reduced-motion`.
@@ -69,3 +69,22 @@ Then visit `http://localhost:8000`.
 ## Footer developer credit
 
 The footer includes a clickable **Sudhankar** credit. When your personal website is ready, open `index.html`, find `data-developer-credit`, and replace its `href="#"` with your full website URL (including `https://`). Until then, clicking it does nothing and shows no message. The visitor-facing credit remains clean; it can be activated later by replacing `href="#"` with the full personal website URL.
+
+## Social sharing preview (Open Graph)
+
+The live site domain is configured directly in `index.html`:
+
+- Canonical URL: `https://sgkcomputers.pages.dev/`
+- Open Graph image: `https://sgkcomputers.pages.dev/assets/images/og-image.png`
+- Image dimensions: 1200 × 630 pixels (PNG)
+
+When deploying to a different domain later, update `canonical`, `og:url`, `og:image`, `og:image:secure_url`, and `twitter:image` together. After publishing, use the platform's preview debugger / re-scrape option where available. Some messaging apps cache an earlier preview for a previously shared URL.
+
+
+## Extra premium interactions
+
+- A thin reading-progress line tracks scroll position.
+- Hero and CCTV showcase frames have a subtle desktop pointer tilt and a slow CSS light sweep.
+- Service and approach cards use a pointer-following glow on fine-pointer devices.
+- A compact floating Back to Top button appears after the visitor scrolls down.
+- Motion is disabled or reduced when `prefers-reduced-motion` is enabled; no animation framework or third-party JavaScript is used.
